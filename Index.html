@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PlantWise — умный помощник садовода</title>
+    <!-- Google Fonts + Font Awesome + AOS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9f0;
+            color: #2d3e2b;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #2b7a3e;
+            color: white;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(43, 122, 62, 0.25);
+        }
+        .btn:hover {
+            background-color: #1f5e31;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(43, 122, 62, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2b7a3e;
+            color: #2b7a3e;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background-color: #2b7a3e;
+            color: white;
+        }
+        .hero .btn-outline {
+            border-color: white;
+            color: white;
+            background: rgba(255,255,255,0.15);
+        }
+        .hero .btn-outline:hover {
+            background: white;
+            color: #2b7a3e;
+            border-color: white;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(25, 50, 25, 0.88), rgba(43, 122, 62, 0.85)), url('https://placehold.co/1920x1080/3a7d44/white?text=Smart+Garden+Assistant') center/cover no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content {
+            max-width: 700px;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.92;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #235b2e;
+        }
+        .section-sub {
+            text-align: center;
+            max-width: 700px;
+            margin: -30px auto 50px;
+            color: #557c49;
+            font-size: 1.1rem;
+        }
+
+        /* Карточки */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 32px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid #d9e3c7;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px -10px rgba(43, 122, 62, 0.2);
+            border-color: #b5d3a1;
+        }
+        .feature-icon {
+            font-size: 2.6rem;
+            color: #2b7a3e;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #235b2e;
+        }
+
+        /* Путь от А к Б */
+        .journey {
+            background: #f2f6e8;
+        }
+        .journey-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .journey-item {
+            flex: 1;
+            min-width: 220px;
+            background: white;
+            padding: 28px;
+            border-radius: 28px;
+            text-align: center;
+        }
+        .journey-item i {
+            font-size: 2rem;
+            color: #2b7a3e;
+            margin-bottom: 15px;
+        }
+
+        /* Преимущества */
+        .advantages {
+            background: #ffffff;
+        }
+        .adv-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .adv-item {
+            flex: 1;
+            min-width: 240px;
+            background: #f4fae8;
+            padding: 28px;
+            border-radius: 28px;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .adv-item:hover {
+            background: #e9f3db;
+        }
+
+        /* Отзывы */
+        .reviews {
+            background: #fafaf0;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .review {
+            background: white;
+            padding: 28px;
+            border-radius: 32px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .review:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px rgba(43, 122, 62, 0.08);
+        }
+        .review p {
+            font-style: italic;
+            margin-bottom: 16px;
+            color: #2d3e2b;
+        }
+        .review-author {
+            font-weight: 700;
+            color: #2b7a3e;
+        }
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 12px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 16px;
+            padding: 0 24px;
+            border: 1px solid #d9e3c7;
+            cursor: pointer;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #235b2e;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            color: #557c49;
+            padding-right: 20px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 320px;
+            padding-bottom: 20px;
+        }
+
+        /* Цена */
+        .pricing {
+            background: linear-gradient(120deg, #e5f2da 0%, #ffffff 100%);
+            text-align: center;
+        }
+        .price-card {
+            max-width: 520px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 48px;
+            padding: 48px 32px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
+        }
+        .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #2b7a3e;
+        }
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* Футер + стрелка */
+        footer {
+            background: #1f3b21;
+            color: #c7e0b5;
+            padding: 48px 0 24px;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .footer-links a {
+            color: #dfeccc;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: #9bc47c;
+        }
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #2b7a3e;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .scroll-top:hover {
+            background: #1f5e31;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 250, 240, 0.96);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            padding: 16px 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #235b2e;
+        }
+        .logo i {
+            color: #2b7a3e;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #3a5a30;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-menu a:hover {
+            color: #2b7a3e;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #235b2e;
+        }
+        @media (max-width: 768px) {
+            .menu-icon {
+                display: block;
+            }
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: #fffff5;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 30px 0;
+                gap: 24px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            }
+            .nav-menu.active {
+                left: 0;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 10px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo"><i class="fas fa-seedling"></i> PlantWise</div>
+        <div class="menu-icon" id="menuIcon">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#features">Функции</a></li>
+            <li><a href="#advantages">Преимущества</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#pricing">Цена</a></li>
+            <li><a href="app.html" target="_blank">Приложение</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content" data-aos="fade-up">
+            <h1>Выращивай зелёный рай<br>с умным помощником</h1>
+            <p>PlantWise — AI-агроном, который помогает сажать, поливать, лечить растения и собирать урожай. От комнатных цветов до дачных грядок.</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn">Узнать больше <i class="fas fa-arrow-right"></i></a>
+                <a href="app.html" class="btn btn-outline" target="_blank">Открыть приложение <i class="fas fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Краткое описание -->
+<section id="about">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Ваш персональный AI-агроном</div>
+        <div class="section-sub" data-aos="fade-up">PlantWise анализирует климат, почву, тип растений и ваш образ жизни (включая ограничения по здоровью), чтобы составить идеальный календарь ухода. Никаких угадываний — только работающие рекомендации.</div>
+        <div data-aos="fade-up" style="text-align: center;">
+            <i class="fas fa-leaf" style="font-size: 3rem; color:#2b7a3e;"></i>
+            <i class="fas fa-trowel" style="font-size: 3rem; color:#2b7a3e; margin: 0 15px;"></i>
+            <i class="fas fa-water" style="font-size: 3rem; color:#2b7a3e;"></i>
+            <p style="max-width:600px; margin:20px auto;">Более 200 000 садоводов и огородников доверяют PlantWise. Присоединяйтесь к зелёному сообществу!</p>
+        </div>
+    </div>
+</section>
+
+<!-- Путь от А к Б -->
+<section class="journey">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">От засохших листьев к буйному цветению</div>
+        <div class="journey-grid">
+            <div class="journey-item" data-aos="zoom-in">
+                <i class="fas fa-droplet"></i>
+                <h3>Неправильный полив</h3>
+                <p>→ Точный график под каждое растение</p>
+            </div>
+            <div class="journey-item" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-bug"></i>
+                <h3>Вредители и болезни</h3>
+                <p>→ AI-диагностика по фото + лечение</p>
+            </div>
+            <div class="journey-item" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-tractor"></i>
+                <h3>Не знаю, когда сеять</h3>
+                <p>→ Календарь посадок для вашего региона</p>
+            </div>
+            <div class="journey-item" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-allergies"></i>
+                <h3>Аллергия на химию</h3>
+                <p>→ Экологичные методы ухода и защиты</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Карточки функционала -->
+<section id="features">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Ключевые возможности</div>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="flip-left">
+                <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+                <h3>Умный календарь</h3>
+                <p>Когда сеять, пикировать, подкармливать, поливать и собирать урожай — с учётом вашего региона и микроклимата.</p>
+            </div>
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                <h3>Диагностика по фото</h3>
+                <p>Сфотографируйте больное растение — AI определит болезнь или вредителя и предложит лечение.</p>
+            </div>
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                <h3>Совместимость растений</h3>
+                <p>Какие овощи и цветы можно сажать рядом, а какие — нет. Повысьте урожайность на 30%.</p>
+            </div>
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="feature-icon"><i class="fas fa-hand-peace"></i></div>
+                <h3>Адаптация под здоровье</h3>
+                <p>Режимы для аллергиков, пожилых людей (низкие грядки, автополив), проблемы со спиной — бережем вас и растения.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Преимущества и отличия -->
+<section id="advantages" class="advantages">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Почему PlantWise лучше других садовых приложений</div>
+        <div class="adv-list">
+            <div class="adv-item" data-aos="fade-right">
+                <i class="fas fa-chart-line fa-2x" style="color:#2b7a3e;"></i>
+                <h3>Урожайность +40%</h3>
+                <p>Пользователи отмечают рост урожая за счёт точных сроков посадки и совместимости культур.</p>
+            </div>
+            <div class="adv-item" data-aos="fade-right" data-aos-delay="100">
+                <i class="fas fa-leaf fa-2x" style="color:#2b7a3e;"></i>
+                <h3>Эко-подход</h3>
+                <p>Аналоги часто рекомендуют агрессивную химию. PlantWise подбирает биологические методы и народные средства по запросу.</p>
+            </div>
+            <div class="adv-item" data-aos="fade-right" data-aos-delay="200">
+                <i class="fas fa-heart fa-2x" style="color:#2b7a3e;"></i>
+                <h3>Забота о садоводе</h3>
+                <p>При проблемах со спиной — напоминания о правильной позе, выбор лёгкого инвентаря. При аллергии — фильтрация химических препаратов.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Отзывы -->
+<section id="reviews" class="reviews">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Дачники и цветоводы советуют</div>
+        <div class="reviews-grid">
+            <div class="review" data-aos="fade-up">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>«Раньше помидоры болели фитофторой каждый год. PlantWise по фото определил болезнь на ранней стадии и посоветовал био-препарат. Урожай спасён!»</p>
+                <div class="review-author">— Наталья, дачница со стажем</div>
+            </div>
+            <div class="review" data-aos="fade-up" data-aos-delay="100">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p>«У меня аллергия на химические удобрения. Приложение переключило режим на "эко" — теперь использую золу и настои трав. Растения довольны, и я довольна.»</p>
+                <div class="review-author">— Мария, владелица комнатного сада</div>
+            </div>
+            <div class="review" data-aos="fade-up" data-aos-delay="200">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <p>«После травмы спины не могла полоть и низко наклоняться. PlantWise подобрал высокие грядки и рекомендовал лёгкий инвентарь. Теперь снова вожусь с цветами с удовольствием!»</p>
+                <div class="review-author">— Елена, пенсионерка</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+    <div class="container">
+        <div class="section-title" data-aos="fade-up">Часто задаваемые вопросы</div>
+        <div class="faq-list" data-aos="fade-up">
+            <div class="faq-item">
+                <div class="faq-question">Приложение подходит для комнатных растений? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Да, PlantWise идеально подходит для домашних цветов: напоминания о поливе, подкормке, пересадке, определение болезней по фото. Также можно настроить режим для орхидей, суккулентов, фиалок и других популярных растений.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Как учитываются ограничения по здоровью? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Вы указываете аллергии, проблемы со спиной, зрением или другие особенности. PlantWise предложит альтернативные методы ухода (биопрепараты, готовые смеси, эргономичный инвентарь). Также есть голосовые подсказки и крупные кнопки.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Сколько стоит? Есть ли бесплатная версия? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Бесплатно: базовый календарь для 3 растений, диагностика 1 раз в неделю. Премиум (249 ₽/мес или 1990 ₽/год) — неограниченное количество растений, AI-диагностика без лимитов, календарь для всего сада, интеграция с умными системами полива, приоритетная поддержка. Первые 14 дней бесплатно.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Работает ли приложение без интернета? <i class="fas fa-chevron-down"></i></div>
+                <div class="faq-answer">Да, календарь и напоминания работают офлайн. Для диагностики по фото и обновления базы болезней требуется подключение раз в 2–3 дня.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Блок с ценой -->
+<section id="pricing" class="pricing">
+    <div class="container">
+        <div class="price-card" data-aos="flip-up">
+            <h2>Премиум-доступ</h2>
+            <div class="price">249 ₽ <small>/ месяц</small></div>
+            <p style="margin: 20px 0;">Безлимитное количество растений, AI-диагностика без ограничений, персональный календарь сезонных работ, интеграция с умным поливом. 14 дней бесплатно.</p>
+            <a href="#" class="btn" id="payButton">Начать бесплатно <i class="fas fa-seedling"></i></a>
+            <p style="font-size:0.8rem; margin-top:20px;">Отмена в любой момент, без скрытых платежей</p>
+        </div>
+    </div>
+</section>
+
+<!-- Футер -->
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#">О компании</a>
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Поддержка</a>
+            <a href="app.html" target="_blank">Приложение</a>
+        </div>
+        <p>&copy; 2026 PlantWise — вырасти свой зелёный рай.</p>
+        <p style="margin-top: 10px;"><i class="fas fa-leaf" style="color:#9bc47c;"></i> Сажайте с умом, собирайте с радостью</p>
+    </div>
+</footer>
+
+<!-- Стрелка вверх -->
+<div class="scroll-top" id="scrollTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    // Бургер-меню
+    const menuIcon = document.getElementById('menuIcon');
+    const navMenu = document.getElementById('navMenu');
+    menuIcon.addEventListener('click', () => navMenu.classList.toggle('active'));
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => navMenu.classList.remove('active'));
+    });
+
+    // Плавный скролл для якорей
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            if (targetId === '') return;
+            const target = document.getElementById(targetId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // Стрелка вверх
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) scrollBtn.classList.add('show');
+        else scrollBtn.classList.remove('show');
+    });
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // FAQ аккордеон
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            const isActive = item.classList.contains('active');
+            faqItems.forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        });
+    });
+    if (faqItems.length) faqItems[0].classList.add('active');
+
+    // Кнопка оплаты (заглушка)
+    const payBtn = document.getElementById('payButton');
+    payBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Демо-режим. Замените ссылку на реальную страницу оплаты.');
+    });
+</script>
+</body>
+</html>
